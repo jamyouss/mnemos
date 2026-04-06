@@ -85,19 +85,19 @@ class PathRouter:
         if abs_path.startswith(self._config_root + "/"):
             rel = abs_path[len(self._config_root) + 1:]
             if rel.startswith("skills/"):
-                return "rag_skills", rel
+                return "mnemos_skills", rel
             if rel.startswith("docs/"):
-                return "rag_docs", rel
+                return "mnemos_docs", rel
             return None
 
         if abs_path.startswith(self._codebase_root + "/"):
             rel = abs_path[len(self._codebase_root) + 1:]
             if rel.startswith("myproject/"):
-                return "rag_code_myproject", rel
+                return "mnemos_code_myproject", rel
             if rel.startswith("otherproject/"):
-                return "rag_code_otherproject", rel
+                return "mnemos_code_otherproject", rel
             if rel.startswith("infra/") or rel.startswith("github-cicd/"):
-                return "rag_code_infra", rel
+                return "mnemos_code_infra", rel
             return None
 
         return None
