@@ -84,7 +84,7 @@ def test_search_skills(search_service, mock_qdrant):
             score=0.92,
             payload={
                 "content": "Expert on myproject project...",
-                "skill_name": "myproject-expert",
+                "skill_name": "project-expert",
                 "description": "Expert on myproject project",
                 "chunk_type": "skill",
             },
@@ -93,7 +93,7 @@ def test_search_skills(search_service, mock_qdrant):
     results = search_service.search_skills(query="myproject service", limit=3)
     assert len(results) == 1
     assert isinstance(results[0], SkillResult)
-    assert results[0].skill_name == "myproject-expert"
+    assert results[0].skill_name == "project-expert"
 
 
 def test_search_memory(search_service, mock_qdrant):

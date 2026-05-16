@@ -59,12 +59,12 @@ def test_memory_entry_defaults():
 
 def test_skill_result():
     result = SkillResult(
-        skill_name="myproject-expert",
+        skill_name="project-expert",
         description="Expert on myproject project",
         score=0.92,
-        instructions_preview="Expert on myproject project (example.com)...",
+        instructions_preview="Expert on the example project...",
     )
-    assert result.skill_name == "myproject-expert"
+    assert result.skill_name == "project-expert"
 
 
 def test_reindex_status():

@@ -46,7 +46,7 @@ git commit + push
 ## Hook installation
 
 ```bash
-./scripts/install-hooks.sh --global --watch ~/Developments/Projects/your-org
+./scripts/install-hooks.sh --global --watch ~/code/your-org
 ```
 
 This:

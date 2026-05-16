@@ -17,9 +17,9 @@ def test_path_router_otherproject():
 
 def test_path_router_skills():
     router = PathRouter(codebase_root="/data/codebase", config_root="/data/claude-config")
-    collection, rel_path = router.route("/data/claude-config/skills/myproject-expert/instructions.md")
+    collection, rel_path = router.route("/data/claude-config/skills/project-expert/instructions.md")
     assert collection == "mnemos_skills"
-    assert rel_path == "skills/myproject-expert/instructions.md"
+    assert rel_path == "skills/project-expert/instructions.md"
 
 
 def test_path_router_unknown():

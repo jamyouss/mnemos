@@ -95,11 +95,11 @@ Trigger a server-side reindex.
 # Initial: drop + recreate with the hybrid schema, full directory scan, 4 workers
 mnemos reindex --recreate --full --workers 4 \
        --collection mnemos_code_myproject \
-       --path /data/codebase/example-org/myproject
+       --path /data/codebase/myproject
 
 # Subsequent incremental: just re-index a single file
 mnemos reindex --collection mnemos_code_myproject \
-       --path /data/codebase/example-org/myproject/services/handler.go
+       --path /data/codebase/myproject/services/handler.go
 ```
 
 | Flag | Description |

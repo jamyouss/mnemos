@@ -200,5 +200,5 @@ reindex with `--recreate`:
 
 ```bash
 mnemos reindex --recreate --full --collection mnemos_code_myproject \
-       --path /data/codebase/example-org/myproject
+       --path /data/codebase/myproject
 ```

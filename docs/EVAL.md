@@ -73,7 +73,7 @@ p50: 33 ms · p95: 74 ms
 
 > Slight regression on absolute numbers because of a **golden-set path bug** that
 > was fixed between baseline and Phase 2A.1 (`/data/codebase/myproject/` →
-> `/data/codebase/example-org/myproject/`). The baseline retrieved old paths
+> `/data/codebase/myproject/`). The baseline retrieved old paths
 > that happened to align with the (then-old) golden set; once the paths were
 > corrected, some questions stopped matching because they reference files we
 > shouldn't be indexing in the first place. Phase 2B confirms the hybrid schema
