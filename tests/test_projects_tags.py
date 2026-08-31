@@ -93,10 +93,10 @@ paths:
     - acme-front
     - acme-corp
 
-  Projects/example-org/myproject/services/:
-    - myproject-services
-    - myproject
-    - org
+  Projects/globex/webshop/services/:
+    - webshop-services
+    - webshop
+    - globex
 """,
         encoding="utf-8",
     )
@@ -105,8 +105,8 @@ paths:
         "Projects/acme-corp/acme/front/applications/ecommerce/": [
             "acme-front-app-ecommerce", "acme", "acme-front", "acme-corp",
         ],
-        "Projects/example-org/myproject/services/": [
-            "myproject-services", "myproject", "org",
+        "Projects/globex/webshop/services/": [
+            "webshop-services", "webshop", "globex",
         ],
     }
 
