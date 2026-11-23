@@ -1,5 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { newRow, problemsByRow, toPathPayload, toRowForm, type ProjectPath } from './projects'
+import { groupRows, newRow, problemsByRow, toPathPayload, toRowForm, type ProjectPath } from './projects'
+
+describe('groupRows', () => {
+  const rows = [
+    { prefix: 'Projects/initech/dtc/', tags: 'initech-dtc, initech' },
+    { prefix: 'Projects/acme/docs/', tags: 'acme-docs, acme' },
+    { prefix: 'Projects/acme/apps/', tags: 'acme-apps, acme, vue3' },
+    { prefix: 'scratch/', tags: 'scratch' },
+  ]
+
+  it('groups by organisation, sorted, with short prefixes last', () => {
+    expect(groupRows(rows, '').map((g) => [g.key, g.rows.map((r) => r.prefix)])).toEqual([
+      ['Projects/acme/', ['Projects/acme/apps/', 'Projects/acme/docs/']],
+      ['Projects/initech/', ['Projects/initech/dtc/']],
+      ['', ['scratch/']],
+    ])
+  })
+
+  it('filters on prefix or tag, case-insensitively', () => {
+    expect(groupRows(rows, 'VUE3').flatMap((g) => g.rows.map((r) => r.prefix))).toEqual(['Projects/acme/apps/'])
+    expect(groupRows(rows, 'dtc').flatMap((g) => g.rows.map((r) => r.prefix))).toEqual(['Projects/initech/dtc/'])
+  })
+})
 
 describe('toPathPayload', () => {
   it('round-trips a stored prefix unchanged', () => {
