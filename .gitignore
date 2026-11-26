@@ -37,3 +37,6 @@ ui/.output/
 # machine — the `dist/` rule above only matches directories, so it needs its
 # own line or it gets committed with someone's home path in it.
 ui/dist
+
+# Graphify code graph — regenerated with `graphify update .`
+graphify-out/

@@ -440,3 +440,28 @@ def test_generated_and_copied_files_skipped(path: str) -> None:
 )
 def test_lookalikes_of_new_markers_not_skipped(path: str) -> None:
     assert should_skip_path(path) is False
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/data/codebase/Projects/acme/graphify-out/graph.json",
+        "/data/codebase/Projects/acme/graphify-out/GRAPH_REPORT.md",
+        "/data/codebase/Projects/acme/services/api/graphify-out/cache/ast.json",
+    ],
+)
+def test_graphify_output_skipped(path: str) -> None:
+    assert should_skip_path(path) is True
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        # Non-regression: code about graphify, or a dir merely named alike.
+        "/data/codebase/Projects/acme/src/graphify/loader.py",
+        "/data/codebase/Projects/acme/my_graphify-out_helper/main.go",
+        "/data/codebase/Projects/acme/docs/graphify-out.md",
+    ],
+)
+def test_graphify_lookalikes_not_skipped(path: str) -> None:
+    assert should_skip_path(path) is False

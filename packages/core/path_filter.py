@@ -48,6 +48,9 @@ IGNORE_DIRS: frozenset[str] = frozenset({
     "worktrees",
     # Agent / tooling traces
     ".playwright-mcp",
+    # Graphify output: a whole-repo code graph (graph.json runs to megabytes)
+    # regenerated from the indexed sources, so it only duplicates them.
+    "graphify-out",
     # IDE & editors
     ".idea", ".vscode",
     # Virtualenvs

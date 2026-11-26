@@ -259,6 +259,7 @@ What's filtered:
 | Minified / chunked JS | `*.min.js`, `*.bundle.js`, `*.chunk.js`, `*.map`, `chunk-vendors` |
 | Mobile native build artefacts | `webapp/android/…`, `webapp/ios/…`, `App/App/public/…` |
 | Generated reports | `report-tnr-*`, `*.lighthouse-report.html`, `lighthouse-report-*`, `*.report.html`, `*.report.json`, Go coverage `*.out` |
+| Derived code graphs | `graphify-out/` — Graphify's whole-repo `graph.json`, rebuilt from the sources it would only duplicate |
 | Copies of live files | `worktrees/`, `*.worktrees/`, `.trash/`, `backup/`, `*.bak`, Jest `*.snap` |
 | Lockfiles / changelogs | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`, `*.lock`, `CHANGELOG.md` |
 | Binaries & assets | images, fonts, archives, `.so`/`.dylib`/`.exe`, `.pyc`, `.log` |
