@@ -3,7 +3,7 @@ import { groupRows, newRow, problemsByRow, toPathPayload, toRowForm, type Projec
 
 describe('groupRows', () => {
   const rows = [
-    { prefix: 'Projects/initech/dtc/', tags: 'initech-dtc, initech' },
+    { prefix: 'Projects/globex/billing/', tags: 'globex-billing, globex' },
     { prefix: 'Projects/acme/docs/', tags: 'acme-docs, acme' },
     { prefix: 'Projects/acme/apps/', tags: 'acme-apps, acme, vue3' },
     { prefix: 'scratch/', tags: 'scratch' },
@@ -12,14 +12,14 @@ describe('groupRows', () => {
   it('groups by organisation, sorted, with short prefixes last', () => {
     expect(groupRows(rows, '').map((g) => [g.key, g.rows.map((r) => r.prefix)])).toEqual([
       ['Projects/acme/', ['Projects/acme/apps/', 'Projects/acme/docs/']],
-      ['Projects/initech/', ['Projects/initech/dtc/']],
+      ['Projects/globex/', ['Projects/globex/billing/']],
       ['', ['scratch/']],
     ])
   })
 
   it('filters on prefix or tag, case-insensitively', () => {
     expect(groupRows(rows, 'VUE3').flatMap((g) => g.rows.map((r) => r.prefix))).toEqual(['Projects/acme/apps/'])
-    expect(groupRows(rows, 'dtc').flatMap((g) => g.rows.map((r) => r.prefix))).toEqual(['Projects/initech/dtc/'])
+    expect(groupRows(rows, 'billing').flatMap((g) => g.rows.map((r) => r.prefix))).toEqual(['Projects/globex/billing/'])
   })
 })
 

@@ -7,7 +7,7 @@ import {
 
 describe('sourceMatches', () => {
   const auth = toForm({
-    type: 'git', name: 'globex - Lib - auth', url: 'https://gitlab.example.com/globex/front/libraries/auth', tags: ['globex-front-libs'],
+    type: 'git', name: 'Globex - Lib - auth', url: 'https://gitlab.example.com/globex/front/libraries/auth', tags: ['globex-front-libs'],
   })
 
   it('needs every word, in any field, whatever the case', () => {
@@ -99,7 +99,7 @@ describe('sync status', () => {
 
   it('names an unnamed source after its type, as the sync service does', () => {
     expect(sourceName({ type: 'web', name: '  ' })).toBe('web')
-    expect(sourceName({ type: 'git', name: 'globex - Lib - Auth' })).toBe('globex - Lib - Auth')
+    expect(sourceName({ type: 'git', name: 'Globex - Lib - Auth' })).toBe('Globex - Lib - Auth')
   })
 
   it('finds the oldest request a source or "Sync all" waits on, and words it', () => {
